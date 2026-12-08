@@ -13,8 +13,6 @@ import {
   CheckCircle,
   Target,
   Activity,
-  ExternalLink,
-  Heart,
 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -159,17 +157,7 @@ export default function SupportPage() {
                 shake, or a gear contribution keeps the daily training momentum
                 alive.
               </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="https://ko-fi.com/summitchronicles"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-summit-gold px-5 py-3 text-sm font-oswald font-bold uppercase text-black transition-colors hover:bg-summit-gold-300 focus:outline-none focus:ring-2 focus:ring-summit-gold focus:ring-offset-2 focus:ring-offset-obsidian"
-                >
-                  <Heart className="h-4 w-4 fill-black" />
-                  Buy Me a Coffee
-                  <ExternalLink className="h-4 w-4" />
-                </a>
+              <div className="mt-7">
                 <a
                   href="#transparency"
                   className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md border border-white/25 bg-black/25 px-5 py-3 text-sm font-oswald font-bold uppercase text-white backdrop-blur-sm transition-colors hover:border-summit-gold hover:text-summit-gold focus:outline-none focus:ring-2 focus:ring-summit-gold focus:ring-offset-2 focus:ring-offset-obsidian"

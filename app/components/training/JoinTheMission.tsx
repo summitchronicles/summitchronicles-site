@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { NewsletterSubscriptionForm } from '../organisms/NewsletterSubscriptionForm';
-import { Coffee, Instagram, ExternalLink } from 'lucide-react';
+import { Instagram, ExternalLink } from 'lucide-react';
 import { Button } from '../atoms/Button';
 
 export function JoinTheMission() {
@@ -27,33 +27,6 @@ export function JoinTheMission() {
 
         {/* Right: Support & Social */}
         <div className="flex flex-col gap-6 md:border-l border-white/10 md:pl-12">
-          {/* Support */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-mono text-gray-500 uppercase tracking-widest">
-              Support the Climb
-            </h4>
-            <a
-              href="https://ko-fi.com/summitchronicles"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block"
-            >
-              <Button
-                variant="ghost"
-                className="w-full flex items-center justify-between group hover:border-summit-gold-400/50 hover:bg-summit-gold-400/5"
-              >
-                <div className="flex items-center gap-3">
-                  <Coffee className="w-4 h-4 text-summit-gold-400" />
-                  <span className="text-gray-300 group-hover:text-white transition-colors">
-                    Fuel the Journey
-                  </span>
-                </div>
-                <ExternalLink className="w-3 h-3 text-gray-600 group-hover:text-summit-gold-400" />
-              </Button>
-            </a>
-          </div>
-
-          {/* Social */}
           <div className="space-y-4">
             <h4 className="text-sm font-mono text-gray-500 uppercase tracking-widest">
               Follow Live
