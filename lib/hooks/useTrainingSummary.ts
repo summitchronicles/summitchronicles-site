@@ -9,9 +9,9 @@ interface UseTrainingSummaryResult {
 }
 
 export function useTrainingSummary(): UseTrainingSummaryResult {
-  const [summary, setSummary] = useState<TrainingDashboardResponse['summary'] | null>(
-    null
-  );
+  const [summary, setSummary] = useState<
+    TrainingDashboardResponse['summary'] | null
+  >(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -52,4 +52,3 @@ export function useTrainingSummary(): UseTrainingSummaryResult {
     refresh: fetchSummary,
   };
 }
-

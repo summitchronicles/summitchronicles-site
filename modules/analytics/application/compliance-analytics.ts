@@ -124,7 +124,9 @@ export function createMockComplianceActivities(
   ];
 }
 
-function normalizeTimeframe(value: string | null | undefined): ComplianceTimeframe {
+function normalizeTimeframe(
+  value: string | null | undefined
+): ComplianceTimeframe {
   switch (value) {
     case 'week':
     case 'quarter':

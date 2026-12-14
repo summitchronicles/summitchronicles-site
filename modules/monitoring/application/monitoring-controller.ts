@@ -106,11 +106,12 @@ function createMonitoringEnvelope(
       totalPerformanceIssues: normalized.performanceIssues.length,
       rejectedErrors: normalized.rejectedErrors,
       rejectedPerformanceIssues: normalized.rejectedPerformanceIssues,
-      errorTypes: Array.from(new Set(normalized.errors.map((error) => error.type))),
+      errorTypes: Array.from(
+        new Set(normalized.errors.map((error) => error.type))
+      ),
       severityDistribution: normalized.errors.reduce(
         (accumulator, error) => {
-          accumulator[error.severity] =
-            (accumulator[error.severity] ?? 0) + 1;
+          accumulator[error.severity] = (accumulator[error.severity] ?? 0) + 1;
           return accumulator;
         },
         {} as Partial<Record<MonitoringErrorSeverity, number>>
@@ -129,12 +130,19 @@ export async function handleMonitoringIngestion(
 
   if (
     request.contentLength !== null &&
-    request.contentLength > (request.maxPayloadBytes ?? DEFAULT_MAX_MONITORING_PAYLOAD_BYTES)
+    request.contentLength >
+      (request.maxPayloadBytes ?? DEFAULT_MAX_MONITORING_PAYLOAD_BYTES)
   ) {
     return createErrorResponse(413, 'Monitoring payload too large');
   }
 
-  if (!isOriginAllowed(request.origin, request.allowedOrigins, request.isInternal === true)) {
+  if (
+    !isOriginAllowed(
+      request.origin,
+      request.allowedOrigins,
+      request.isInternal === true
+    )
+  ) {
     return createErrorResponse(403, 'Origin not allowed');
   }
 
@@ -164,9 +172,7 @@ export async function handleMonitoringIngestion(
   const envelope = createMonitoringEnvelope(normalized.value, request);
 
   if (request.sinks && request.sinks.length > 0) {
-    await Promise.allSettled(
-      request.sinks.map((sink) => sink.send(envelope))
-    );
+    await Promise.allSettled(request.sinks.map((sink) => sink.send(envelope)));
   }
 
   return {

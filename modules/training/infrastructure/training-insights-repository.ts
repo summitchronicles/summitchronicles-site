@@ -22,4 +22,3 @@ export class TrainingInsightsRepository {
     return snapshot.missionLogs;
   }
 }
-

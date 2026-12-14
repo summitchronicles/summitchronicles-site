@@ -5,10 +5,10 @@ module.exports = {
 
   // Pick up TS/JS test files (adjust if you prefer another pattern)
   testMatch: [
-    "<rootDir>/tests/unit/**/*.test.ts",
-    "<rootDir>/tests/integration/**/*.test.ts",
-    "<rootDir>/tests/security/**/*.test.ts",
-    "<rootDir>/tests/accuracy/**/*.test.ts"
+    '<rootDir>/tests/unit/**/*.test.ts',
+    '<rootDir>/tests/integration/**/*.test.ts',
+    '<rootDir>/tests/security/**/*.test.ts',
+    '<rootDir>/tests/accuracy/**/*.test.ts',
   ],
 
   // Let ts-jest transpile TS on the fly
@@ -37,19 +37,19 @@ module.exports = {
 
   // Coverage settings
   collectCoverageFrom: [
-    "app/api/training/**/*.ts",
-    "app/components/training/**/*.tsx",
-    "lib/garmin-api.ts",
-    "lib/compliance-engine.ts",
-    "!**/*.d.ts",
-    "!**/node_modules/**"
+    'app/api/training/**/*.ts',
+    'app/components/training/**/*.tsx',
+    'lib/garmin-api.ts',
+    'lib/compliance-engine.ts',
+    '!**/*.d.ts',
+    '!**/node_modules/**',
   ],
   coverageThreshold: {
-    "global": {
-      "branches": 80,
-      "functions": 80,
-      "lines": 80,
-      "statements": 80
-    }
-  }
+    global: {
+      branches: 80,
+      functions: 80,
+      lines: 80,
+      statements: 80,
+    },
+  },
 };

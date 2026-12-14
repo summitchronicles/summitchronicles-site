@@ -3,28 +3,38 @@
 import { Header } from '../components/organisms/Header';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { Calendar, Users, Presentation, CheckCircle, MapPin, Clock } from 'lucide-react';
+import {
+  Calendar,
+  Users,
+  Presentation,
+  CheckCircle,
+  MapPin,
+  Clock,
+} from 'lucide-react';
 
 export default function SpeakingPage() {
   const topics = [
     {
-      title: "Systematic Approach to Impossible Goals",
-      description: "How engineering principles apply to extreme mountaineering and personal achievement.",
-      duration: "45-60 minutes",
-      audience: "Corporate, Universities, Leadership conferences"
+      title: 'Systematic Approach to Impossible Goals',
+      description:
+        'How engineering principles apply to extreme mountaineering and personal achievement.',
+      duration: '45-60 minutes',
+      audience: 'Corporate, Universities, Leadership conferences',
     },
     {
-      title: "Failure as Foundation",
-      description: "Transforming setbacks into systematic preparation for extraordinary results.",
-      duration: "30-45 minutes",
-      audience: "Entrepreneurship, Personal development, Teams"
+      title: 'Failure as Foundation',
+      description:
+        'Transforming setbacks into systematic preparation for extraordinary results.',
+      duration: '30-45 minutes',
+      audience: 'Entrepreneurship, Personal development, Teams',
     },
     {
-      title: "Data-Driven Adventure",
-      description: "Using technology and metrics to prepare for the world's most challenging environments.",
-      duration: "30-60 minutes",
-      audience: "Tech companies, Data teams, Adventure enthusiasts"
-    }
+      title: 'Data-Driven Adventure',
+      description:
+        "Using technology and metrics to prepare for the world's most challenging environments.",
+      duration: '30-60 minutes',
+      audience: 'Tech companies, Data teams, Adventure enthusiasts',
+    },
   ];
 
   return (
@@ -56,8 +66,9 @@ export default function SpeakingPage() {
                 Speaking Engagements
               </h1>
               <p className="text-xl text-gray-200 leading-relaxed max-w-2xl mx-auto font-light drop-shadow-md">
-                Bringing lessons from extreme mountaineering to inspire systematic approaches
-                to impossible goals in business and personal achievement.
+                Bringing lessons from extreme mountaineering to inspire
+                systematic approaches to impossible goals in business and
+                personal achievement.
               </p>
             </motion.div>
           </div>
@@ -126,24 +137,36 @@ export default function SpeakingPage() {
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-alpine-blue mt-1" />
                   <div>
-                    <h4 className="font-medium text-spa-charcoal">Custom Presentation</h4>
-                    <p className="text-spa-slate text-sm">Tailored content specific to your audience and objectives</p>
+                    <h4 className="font-medium text-spa-charcoal">
+                      Custom Presentation
+                    </h4>
+                    <p className="text-spa-slate text-sm">
+                      Tailored content specific to your audience and objectives
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-alpine-blue mt-1" />
                   <div>
-                    <h4 className="font-medium text-spa-charcoal">Visual Storytelling</h4>
-                    <p className="text-spa-slate text-sm">High-impact expedition photography and data visualizations</p>
+                    <h4 className="font-medium text-spa-charcoal">
+                      Visual Storytelling
+                    </h4>
+                    <p className="text-spa-slate text-sm">
+                      High-impact expedition photography and data visualizations
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-alpine-blue mt-1" />
                   <div>
-                    <h4 className="font-medium text-spa-charcoal">Interactive Q&A</h4>
-                    <p className="text-spa-slate text-sm">Engaging audience discussion and practical applications</p>
+                    <h4 className="font-medium text-spa-charcoal">
+                      Interactive Q&A
+                    </h4>
+                    <p className="text-spa-slate text-sm">
+                      Engaging audience discussion and practical applications
+                    </p>
                   </div>
                 </div>
               </motion.div>
@@ -158,24 +181,36 @@ export default function SpeakingPage() {
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-alpine-blue mt-1" />
                   <div>
-                    <h4 className="font-medium text-spa-charcoal">Pre-Event Consultation</h4>
-                    <p className="text-spa-slate text-sm">Discussion to align presentation with your event goals</p>
+                    <h4 className="font-medium text-spa-charcoal">
+                      Pre-Event Consultation
+                    </h4>
+                    <p className="text-spa-slate text-sm">
+                      Discussion to align presentation with your event goals
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-alpine-blue mt-1" />
                   <div>
-                    <h4 className="font-medium text-spa-charcoal">Follow-up Resources</h4>
-                    <p className="text-spa-slate text-sm">Downloadable frameworks and expedition insights</p>
+                    <h4 className="font-medium text-spa-charcoal">
+                      Follow-up Resources
+                    </h4>
+                    <p className="text-spa-slate text-sm">
+                      Downloadable frameworks and expedition insights
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-6 h-6 text-alpine-blue mt-1" />
                   <div>
-                    <h4 className="font-medium text-spa-charcoal">Virtual or In-Person</h4>
-                    <p className="text-spa-slate text-sm">Flexible delivery options to meet your needs</p>
+                    <h4 className="font-medium text-spa-charcoal">
+                      Virtual or In-Person
+                    </h4>
+                    <p className="text-spa-slate text-sm">
+                      Flexible delivery options to meet your needs
+                    </p>
                   </div>
                 </div>
               </motion.div>
@@ -196,7 +231,8 @@ export default function SpeakingPage() {
                 Book a Speaking Engagement
               </h2>
               <p className="text-xl text-spa-slate mb-8 leading-relaxed">
-                Available for corporate events, conferences, universities, and team workshops.
+                Available for corporate events, conferences, universities, and
+                team workshops.
               </p>
               <div className="space-y-4">
                 <a
