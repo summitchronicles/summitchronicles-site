@@ -153,10 +153,13 @@ function sanitizeMetadataValue(
   if (isRecord(value)) {
     const sanitizedEntries = Object.entries(value)
       .slice(0, 10)
-      .map(([key, entryValue]) => [
-        key.slice(0, 100),
-        sanitizeMetadataValue(entryValue, depth + 1),
-      ] as const)
+      .map(
+        ([key, entryValue]) =>
+          [
+            key.slice(0, 100),
+            sanitizeMetadataValue(entryValue, depth + 1),
+          ] as const
+      )
       .filter(([, entryValue]) => entryValue !== undefined);
 
     return Object.fromEntries(sanitizedEntries);
@@ -189,9 +192,7 @@ function sanitizeContext(value: unknown): ErrorContext | null {
     return null;
   }
 
-  if (
-    !MONITORING_ENVIRONMENTS.includes(environment as MonitoringEnvironment)
-  ) {
+  if (!MONITORING_ENVIRONMENTS.includes(environment as MonitoringEnvironment)) {
     return null;
   }
 
@@ -229,9 +230,7 @@ function sanitizeErrorReport(value: unknown): ErrorReport | null {
   }
 
   if (
-    !MONITORING_ERROR_SEVERITIES.includes(
-      severity as MonitoringErrorSeverity
-    )
+    !MONITORING_ERROR_SEVERITIES.includes(severity as MonitoringErrorSeverity)
   ) {
     return null;
   }
@@ -260,7 +259,14 @@ function sanitizePerformanceIssue(value: unknown): PerformanceIssue | null {
   const threshold = sanitizeNumber(value.threshold);
   const context = sanitizeContext(value.context);
 
-  if (!id || !type || !metric || numericValue === null || threshold === null || !context) {
+  if (
+    !id ||
+    !type ||
+    !metric ||
+    numericValue === null ||
+    threshold === null ||
+    !context
+  ) {
     return null;
   }
 

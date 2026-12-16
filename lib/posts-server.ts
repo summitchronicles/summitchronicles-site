@@ -13,7 +13,9 @@ export function getAllPostsServer(): PostIndex['posts'] {
     const indexPath = path.join(GENERATED_DIR, 'index.json');
 
     if (!fs.existsSync(indexPath)) {
-      console.warn('No generated posts index found. Run `npm run build-posts` first.');
+      console.warn(
+        'No generated posts index found. Run `npm run build-posts` first.'
+      );
       return [];
     }
 
@@ -31,11 +33,15 @@ export function getPostBySlugServer(slug: string): GeneratedPost | null {
     const postPath = path.join(GENERATED_DIR, `${slug}.json`);
 
     if (!fs.existsSync(postPath)) {
-      console.warn(`Post not found: ${slug}. Run \`npm run build-posts\` first.`);
+      console.warn(
+        `Post not found: ${slug}. Run \`npm run build-posts\` first.`
+      );
       return null;
     }
 
-    const postData: GeneratedPost = JSON.parse(fs.readFileSync(postPath, 'utf8'));
+    const postData: GeneratedPost = JSON.parse(
+      fs.readFileSync(postPath, 'utf8')
+    );
     return postData;
   } catch (error) {
     console.error(`Error loading post ${slug}:`, error);
@@ -46,8 +52,8 @@ export function getPostBySlugServer(slug: string): GeneratedPost | null {
 // Get posts by category (server-side only)
 export function getPostsByCategoryServer(category: string): PostIndex['posts'] {
   const allPosts = getAllPostsServer();
-  return allPosts.filter(post =>
-    post.category.toLowerCase() === category.toLowerCase()
+  return allPosts.filter(
+    (post) => post.category.toLowerCase() === category.toLowerCase()
   );
 }
 

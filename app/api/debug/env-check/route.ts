@@ -17,10 +17,14 @@ export async function GET(request: Request) {
     environment: env.NODE_ENV,
     checks: {
       intervals_api_key: { configured: Boolean(env.INTERVALS_ICU_API_KEY) },
-      intervals_athlete_id: { configured: Boolean(env.INTERVALS_ICU_ATHLETE_ID) },
+      intervals_athlete_id: {
+        configured: Boolean(env.INTERVALS_ICU_ATHLETE_ID),
+      },
       buttondown_api_key: { configured: Boolean(env.BUTTONDOWN_API_KEY) },
       internal_api_key: { configured: Boolean(env.INTERNAL_API_KEY) },
-      sanity_project: { configured: Boolean(env.NEXT_PUBLIC_SANITY_PROJECT_ID) },
+      sanity_project: {
+        configured: Boolean(env.NEXT_PUBLIC_SANITY_PROJECT_ID),
+      },
     },
   });
 }

@@ -6,7 +6,11 @@ import {
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
-import { getServerEnv, getTrainingStorageBackend, requireTrainingR2Config } from '@/shared/env/server';
+import {
+  getServerEnv,
+  getTrainingStorageBackend,
+  requireTrainingR2Config,
+} from '@/shared/env/server';
 import type {
   TrainingDashboardResponse,
   TrainingInsight,
@@ -93,7 +97,10 @@ export class FileTrainingSnapshotStore implements TrainingArtifactStore {
   async writeSnapshot(snapshot: PersistedTrainingSnapshot): Promise<void> {
     writeJsonFile(this.snapshotPath, snapshot);
     writeJsonFile(
-      path.join(this.archiveDir, `${toFilesystemTimestamp(snapshot.ingestedAt)}.json`),
+      path.join(
+        this.archiveDir,
+        `${toFilesystemTimestamp(snapshot.ingestedAt)}.json`
+      ),
       snapshot
     );
   }
@@ -243,7 +250,9 @@ export function getTrainingArtifactStore(): TrainingArtifactStore {
   const env = getServerEnv();
   const backend = getTrainingStorageBackend(env);
   cachedArtifactStore =
-    backend === 'r2' ? new R2TrainingArtifactStore() : new FileTrainingSnapshotStore();
+    backend === 'r2'
+      ? new R2TrainingArtifactStore()
+      : new FileTrainingSnapshotStore();
 
   return cachedArtifactStore;
 }
@@ -305,7 +314,8 @@ function isPersistedTrainingStatusArtifact(
       artifact.state === 'degraded' ||
       artifact.state === 'auth_failed') &&
     typeof artifact.lastAttemptAt === 'string' &&
-    (artifact.lastSuccessAt === null || typeof artifact.lastSuccessAt === 'string') &&
+    (artifact.lastSuccessAt === null ||
+      typeof artifact.lastSuccessAt === 'string') &&
     (artifact.latestActivityAt === null ||
       typeof artifact.latestActivityAt === 'string') &&
     (artifact.lastError === null || typeof artifact.lastError === 'string') &&

@@ -78,8 +78,10 @@ export function calculatePerformanceMetrics(
     0
   );
   const totalTime =
-    activities.reduce((sum, activity) => sum + toNumber(activity.moving_time), 0) /
-    3600;
+    activities.reduce(
+      (sum, activity) => sum + toNumber(activity.moving_time),
+      0
+    ) / 3600;
 
   const heartRateActivities = activities.filter(
     (activity) => toNumber(activity.average_heartrate) > 0
@@ -155,7 +157,8 @@ export function calculateTrends(
       metric: 'Weekly Distance',
       current:
         Math.round(
-          ((currentMetrics.totalDistance * currentMetrics.workoutFrequency) / 4) *
+          ((currentMetrics.totalDistance * currentMetrics.workoutFrequency) /
+            4) *
             10
         ) / 10,
       previous: 0,

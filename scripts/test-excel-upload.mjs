@@ -13,7 +13,8 @@ import fetch from 'node-fetch';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const EXCEL_FILE_PATH = '/Users/sunith/Downloads/Training for the 7 summits.xlsx';
+const EXCEL_FILE_PATH =
+  '/Users/sunith/Downloads/Training for the 7 summits.xlsx';
 const API_URL = 'http://localhost:3000/api/training/upload-excel';
 
 console.log('🏔️  Testing Excel Upload for 7 Summits Training Data\n');
@@ -39,7 +40,7 @@ try {
   const response = await fetch(API_URL, {
     method: 'POST',
     body: form,
-    headers: form.getHeaders()
+    headers: form.getHeaders(),
   });
 
   const result = await response.json();
@@ -50,12 +51,16 @@ try {
     console.log(`   Total rows: ${result.data.summary.totalRows}`);
     console.log(`   Valid rows: ${result.data.summary.validRows}`);
     console.log(`   Invalid rows: ${result.data.summary.invalidRows}`);
-    console.log(`   Date range: ${result.data.summary.dateRange.start} to ${result.data.summary.dateRange.end}`);
+    console.log(
+      `   Date range: ${result.data.summary.dateRange.start} to ${result.data.summary.dateRange.end}`
+    );
 
     if (result.data.workouts.length > 0) {
       console.log(`\n📝 Sample workouts uploaded (first 3):`);
       result.data.workouts.slice(0, 3).forEach((w, i) => {
-        console.log(`   ${i + 1}. ${w.date} - ${w.exercise_type} (${w.actual_duration || w.planned_duration}min, intensity ${w.intensity || 'N/A'})`);
+        console.log(
+          `   ${i + 1}. ${w.date} - ${w.exercise_type} (${w.actual_duration || w.planned_duration}min, intensity ${w.intensity || 'N/A'})`
+        );
       });
     }
 
@@ -63,19 +68,17 @@ try {
       console.log(`\n🤖 AI Insights:\n`);
       console.log(result.data.insights);
     }
-
   } else {
     console.log('❌ Upload failed\n');
     console.log('Error:', result.error);
     if (result.errors) {
       console.log('\nDetailed errors:');
-      result.errors.slice(0, 10).forEach(err => console.log('  -', err));
+      result.errors.slice(0, 10).forEach((err) => console.log('  -', err));
       if (result.errors.length > 10) {
         console.log(`  ... and ${result.errors.length - 10} more errors`);
       }
     }
   }
-
 } catch (error) {
   console.error('❌ Request failed:', error.message);
   console.error('\nMake sure the dev server is running:');

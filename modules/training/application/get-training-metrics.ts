@@ -59,7 +59,9 @@ export function buildTrainingMetricsResponseFromSnapshot(
   const activities = normalizeTrainingActivities(snapshot.activitiesRaw);
 
   const metrics =
-    snapshot.status === 'live' || activities.length > 0 || snapshot.wellnessData.length > 0
+    snapshot.status === 'live' ||
+    activities.length > 0 ||
+    snapshot.wellnessData.length > 0
       ? calculateTrainingMetrics(activities, wellness, { now: options.now })
       : getFallbackTrainingMetrics();
   const hasIntervalsData =

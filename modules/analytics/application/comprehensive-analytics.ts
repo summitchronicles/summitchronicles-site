@@ -42,7 +42,9 @@ export function createComprehensiveAnalyticsResponse(
   status: number;
   body: ComprehensiveAnalyticsBody;
 } {
-  const activities = Array.isArray(request.activities) ? request.activities : [];
+  const activities = Array.isArray(request.activities)
+    ? request.activities
+    : [];
   const timeframe = request.timeframe ?? 'month';
   const metrics = calculatePerformanceMetrics(activities);
   const trends = request.includeTrends ? calculateTrends(activities) : [];

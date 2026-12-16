@@ -7,8 +7,16 @@ import { sendEmail } from '../../../lib/integrations/resend';
 import { Guardrails } from '../../../lib/guardrails';
 
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog');
-const SUBSCRIBERS_FILE = path.join(process.cwd(), 'content', 'newsletter-subscribers.json');
-const HISTORY_FILE = path.join(process.cwd(), 'content', 'newsletter-history.json');
+const SUBSCRIBERS_FILE = path.join(
+  process.cwd(),
+  'content',
+  'newsletter-subscribers.json'
+);
+const HISTORY_FILE = path.join(
+  process.cwd(),
+  'content',
+  'newsletter-history.json'
+);
 
 function loadSubscribers(): string[] {
   try {
@@ -35,7 +43,7 @@ function saveHistory(entry: any) {
 }
 
 export async function runNewsletter() {
-  if (!await Guardrails.checkWait('newsletter')) return;
+  if (!(await Guardrails.checkWait('newsletter'))) return;
 
   console.log('Starting Newsletter Manager Agent...');
 
@@ -48,10 +56,15 @@ export async function runNewsletter() {
     return;
   }
 
-  const files = fs.readdirSync(BLOG_DIR).filter(file => file.endsWith('.md'));
+  const files = fs.readdirSync(BLOG_DIR).filter((file) => file.endsWith('.md'));
 
   // Use frontmatter date field (not mtime) to detect recent posts
-  interface PostSummary { title: string; description: string; excerpt: string; date: string; }
+  interface PostSummary {
+    title: string;
+    description: string;
+    excerpt: string;
+    date: string;
+  }
   const recentPostSummaries: PostSummary[] = [];
 
   for (const file of files) {
@@ -67,7 +80,10 @@ export async function runNewsletter() {
     // Extract just title, description, and first 300 chars of body — not the full post
     const titleMatch = content.match(/^title:\s*["']?(.+?)["']?$/m);
     const descMatch = content.match(/^description:\s*["']?(.+?)["']?$/m);
-    const bodyExcerpt = content.replace(/^---[\s\S]*?---\n?/, '').slice(0, 300).trim();
+    const bodyExcerpt = content
+      .replace(/^---[\s\S]*?---\n?/, '')
+      .slice(0, 300)
+      .trim();
 
     recentPostSummaries.push({
       title: titleMatch?.[1] || file,
@@ -82,11 +98,16 @@ export async function runNewsletter() {
     return;
   }
 
-  console.log(`Found ${recentPostSummaries.length} new posts. Generating newsletter...`);
+  console.log(
+    `Found ${recentPostSummaries.length} new posts. Generating newsletter...`
+  );
 
   // 2. Generate Newsletter Content — pass summaries only (not full markdown)
   const postsContext = recentPostSummaries
-    .map(p => `Title: ${p.title}\nDate: ${p.date}\nSummary: ${p.description}\nExcerpt: ${p.excerpt}`)
+    .map(
+      (p) =>
+        `Title: ${p.title}\nDate: ${p.date}\nSummary: ${p.description}\nExcerpt: ${p.excerpt}`
+    )
     .join('\n\n---\n\n');
   const prompt = `
     You are the editor of "Summit Chronicles". Write a weekly newsletter summarizing the following recent blog posts.
@@ -115,8 +136,12 @@ export async function runNewsletter() {
   let newsletterHtml = '';
   try {
     newsletterHtml = await generateChatCompletion([
-      { role: 'system', content: 'You are an expert newsletter designer. Output only valid HTML.' },
-      { role: 'user', content: prompt }
+      {
+        role: 'system',
+        content:
+          'You are an expert newsletter designer. Output only valid HTML.',
+      },
+      { role: 'user', content: prompt },
     ]);
   } catch (error) {
     console.warn('LLM generation failed. Using fallback template.');
@@ -144,7 +169,7 @@ export async function runNewsletter() {
     const result = await sendEmail({
       to: email,
       subject: `Summit Chronicles Weekly: ${new Date().toISOString().split('T')[0]}`,
-      html: newsletterHtml
+      html: newsletterHtml,
     });
     results.push({ email, success: result.success ?? false });
     console.log(`Sent to ${email}: ${result.success ? 'OK' : 'FAILED'}`);

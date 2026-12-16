@@ -26,9 +26,6 @@ jobs:
       - name: Run lint
         run: npm run lint
 
-      - name: Install Playwright
-        run: npx playwright install --with-deps
-
       # Build → Start → Wait → Test
       - name: Build Next.js app
         run: npm run build
